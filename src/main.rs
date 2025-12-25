@@ -32,8 +32,19 @@ fn main() -> Result<()> {
         inverted_index,
     });
 
-    println!("Indexed {} documents. TCP: 127.0.0.1:7878", engine.documents.len());
+    println!(
+        "Indexed {} documents. TCP: 127.0.0.1:7878, HTTP UI: http://127.0.0.1:8080",
+        engine.documents.len()
+    );
+
+    let http_engine = Arc::clone(&engine);
+    let http_handle = thread::spawn(move || {
+        if let Err(err) = server::run_http(http_engine) {
+            eprintln!("HTTP server error: {err:?}");
+        }
+    });
 
     server::run_tcp(engine)?;
+    let _ = http_handle.join();
     Ok(())
 }
