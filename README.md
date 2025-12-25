@@ -2,6 +2,9 @@
 
 A small crawling search engine with a TCP interface and a minimal HTTP UI.
 
+## Example
+![](readme_files/example.png)
+
 ## What it does
 
 - Crawls from a seed list (Wikipedia + Rust docs) with a bounded BFS queue (default: 100 pages, queue capped at ~3x).
