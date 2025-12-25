@@ -110,11 +110,11 @@ fn handle_http(request: tiny_http::Request, engine: Arc<SearchEngine>) -> anyhow
 fn render_page(engine: &SearchEngine, query: &str) -> String {
     let mut html = String::from("<html><head><title>Mini Rust Search</title><style>body{font-family:Arial,sans-serif;margin:2rem;background:#f7f8fa;} .wrap{max-width:880px;margin:0 auto;background:#fff;padding:1.5rem 2rem;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.08);}h1{margin-top:0;}form{margin:1rem 0 1.5rem 0;display:flex;gap:0.5rem;}input[type=text]{flex:1;min-width:320px;padding:0.55rem;border:1px solid #d0d7de;border-radius:6px;}button{padding:0.55rem 0.95rem;border:1px solid #d0d7de;border-radius:6px;background:#0f62fe;color:#fff;cursor:pointer;}button:hover{background:#0c4ecd;}ul{list-style:none;padding:0;}li{margin:0 0 1.2rem 0;}small{color:#555;}code{background:#f5f5f5;padding:0.1rem 0.2rem;border-radius:3px;}</style></head><body><div class='wrap'>");
     html.push_str("<h1>Mini Rust Search</h1>");
-    html.push_str("<form method='GET' action='/'><input type='text' name='q' placeholder='Szukaj...' aria-label='zapytanie' /> <button type='submit'>Szukaj</button></form>");
+    html.push_str("<form method='GET' action='/'><input type='text' name='q' placeholder='Search...' aria-label='query' /> <button type='submit'>Search</button></form>");
 
     if !query.trim().is_empty() {
         let results = search(engine, query, 10);
-        html.push_str(&format!("<p>Zapytanie: <code>{}</code> — znaleziono {} wyników</p>", escape_html(query), results.len()));
+        html.push_str(&format!("<p>Query: <code>{}</code> — found {} results</p>", escape_html(query), results.len()));
         html.push_str("<ul>");
         for r in results {
             if let Some(doc) = engine.documents.iter().find(|d| d.id == r.doc_id) {
@@ -128,7 +128,7 @@ fn render_page(engine: &SearchEngine, query: &str) -> String {
         }
         html.push_str("</ul>");
     } else {
-        html.push_str("<p><small>Podaj zapytanie, żeby przeszukać zindeksowane strony.</small></p>");
+        html.push_str("<p><small>Enter a query to search the indexed pages.</small></p>");
     }
 
     html.push_str("</div></body></html>");
